@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <title>Cooker — Confidential vaults for onchain funds</title>
+  <meta name="description" content="Private DeFi built on Arcium's MPC. Fund managers deploy strategies whose positions and size stay encrypted. LPs verify performance without seeing the alpha." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cooker — Confidential vaults for onchain funds" />
+  <meta property="og:description" content="Private DeFi built on Arcium's MPC." />
+  <meta property="og:image" content="assets/banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Interactive hex grid background -->
+  <canvas id="hex-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Top announcement bar -->
+  <div class="announce">
+    <div class="announce__inner">
+      <span class="dot"></span>
+      <span>Mainnet beta — audited by Arcium cryptography team</span>
+      <a href="#vaults" class="announce__link">Explore vaults <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#" class="brand" aria-label="Cooker home">
+        <img src="assets/logo.png" alt="" class="brand__logo" />
+        <span class="brand__name">COOKER</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="app.html">Launch app</a>
+        <a href="#vaults">Vaults</a>
+        <a href="#how">How it works</a>
+        <a href="#darkpool">Dark pool</a>
+        <a href="#docs">Docs</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="https://x.com/cookerrfun" target="_blank" rel="noopener" class="icon-btn" aria-label="Cooker on X">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://github.com/cookerrfun" target="_blank" rel="noopener" class="icon-btn" aria-label="Cooker on GitHub">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 7.05c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0022 12.26C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://gmgn.ai" target="_blank" rel="noopener" class="btn btn--ghost btn--coin">
+          <span class="coin-dot"></span>
+          <span>Buy $COOK</span>
+        </a>
+        <button id="connect-btn" class="btn btn--primary">
+          <svg class="wallet-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1h1a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm14 2H5v7h14v-7zm-2 2.5a1 1 0 100 2 1 1 0 000-2z" fill="currentColor"/></svg>
+          <span id="connect-label">Connect wallet</span>
+        </button>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#vaults">Vaults</a>
+      <a href="#how">How it works</a>
+      <a href="#darkpool">Dark pool</a>
+      <a href="#docs">Docs</a>
+      <div class="mobile-menu__actions">
+        <a href="https://gmgn.ai" target="_blank" rel="noopener" class="btn btn--ghost btn--coin btn--full">
+          <span class="coin-dot"></span><span>Buy $COOK</span>
+        </a>
+        <button id="connect-btn-mobile" class="btn btn--primary btn--full">
+          <svg class="wallet-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1h1a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm14 2H5v7h14v-7zm-2 2.5a1 1 0 100 2 1 1 0 000-2z" fill="currentColor"/></svg>
+          <span>Connect wallet</span>
+        </button>
+      </div>
+      <div class="mobile-menu__socials">
+        <a href="https://x.com/cookerrfun" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/cookerrfun" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 7.05c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0022 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__tag">
+          <span class="tag-chip">Powered by</span>
+          <span class="tag-brand">ARCIUM&nbsp;·&nbsp;MPC</span>
+        </div>
+        <h1 class="hero__title">
+          Confidential <span class="underline-orange">vaults</span><br/>
+          for <em>onchain</em> funds.
+        </h1>
+        <p class="hero__sub">
+          Fund managers deploy strategies whose positions and size stay encrypted.
+          LPs see verified performance — never the alpha. No more front-running the second you signal.
+        </p>
+
+        <div class="hero__cta">
+          <a href="app.html" class="btn btn--primary btn--lg">
+            Launch app
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn--ghost btn--lg">Read docs</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__val">$124.6M</div>
+            <div class="stat__lbl">Encrypted TVL</div>
+          </div>
+          <div class="stat__div"></div>
+          <div class="stat">
+            <div class="stat__val">47</div>
+            <div class="stat__lbl">Active vaults</div>
+          </div>
+          <div class="stat__div"></div>
+          <div class="stat">
+            <div class="stat__val">8.2<span>ms</span></div>
+            <div class="stat__lbl">MPC settlement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating vault card mockup -->
+      <div class="hero__mockup" aria-hidden="true">
+        <div class="mock-card mock-card--front">
+          <div class="mock-card__head">
+            <div>
+              <div class="mock-card__label">VAULT 0x7f…c21a</div>
+              <div class="mock-card__name">Pepper Alpha</div>
+            </div>
+            <span class="badge badge--live"><span class="pulse"></span>LIVE</span>
+          </div>
+
+          <div class="mock-card__rows">
+            <div class="row">
+              <span class="row__k">Position</span>
+              <span class="row__v row__v--enc">●●●●●●●●●●</span>
+            </div>
+            <div class="row">
+              <span class="row__k">Size</span>
+              <span class="row__v row__v--enc">●●●●●●</span>
+            </div>
+            <div class="row row--open">
+              <span class="row__k">Verified 30d PnL</span>
+              <span class="row__v row__v--pos">+18.74%</span>
+            </div>
+            <div class="row row--open">
+              <span class="row__k">Sharpe</span>
+              <span class="row__v">2.41</span>
+            </div>
+          </div>
+
+          <div class="mock-card__foot">
+            <div class="lock">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10V7a6 6 0 0112 0v3M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6"/></svg>
+              Positions sealed via MPC
+            </div>
+            <div class="ticks">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock-card mock-card--back">
+          <div class="mini-row"><span>WBTC/SOL</span><span class="row__v--enc">●●●</span></div>
+          <div class="mini-row"><span>JUP-PERP</span><span class="row__v--enc">●●●</span></div>
+          <div class="mini-row"><span>JitoSOL</span><span class="row__v--enc">●●●</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo / trust strip -->
+  <section class="trust">
+    <div class="trust__inner">
+      <span class="trust__lbl">Trusted infrastructure</span>
+      <div class="trust__logos">
+        <span>ARCIUM</span>
+        <span>SOLANA</span>
+        <span>JITO</span>
+        <span>PYTH</span>
+        <span>JUPITER</span>
+        <span>KAMINO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="how">
+    <div class="section-head">
+      <div class="kicker">FEATURES</div>
+      <h2>The <span class="hl">alpha</span> stays yours.<br/>The <span class="hl">performance</span> stays visible.</h2>
+      <p>Three primitives, one composable protocol. Built natively on Solana with Arcium's multi-party compute network.</p>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="feat__hex">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4l17.32 10v20L24 44 6.68 34V14L24 4z" stroke="currentColor" stroke-width="1.8"/><path d="M18 22v-3a6 6 0 0112 0v3M15 22h18v12H15z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Encrypted positions</h3>
+        <p>Sizes, entries, exits, and venue routing stay sealed. MEV bots can't front-run what they can't see.</p>
+        <ul class="feat__list">
+          <li>Zero position leak on-chain</li>
+          <li>Routing across Jupiter &amp; Phoenix</li>
+          <li>Per-vault key rotation</li>
+        </ul>
+      </article>
+
+      <article class="feat feat--accent">
+        <div class="feat__hex">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4l17.32 10v20L24 44 6.68 34V14L24 4z" stroke="currentColor" stroke-width="1.8"/><path d="M14 24l6 6 14-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Verifiable performance</h3>
+        <p>LPs get cryptographically signed returns, Sharpe, max drawdown. Trust math, not screenshots.</p>
+        <ul class="feat__list">
+          <li>MPC-attested PnL feed</li>
+          <li>Auditable NAV history</li>
+          <li>No selective disclosure</li>
+        </ul>
+      </article>
+
+      <article class="feat">
+        <div class="feat__hex">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4l17.32 10v20L24 44 6.68 34V14L24 4z" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="22" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M16 34a8 8 0 0116 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Compliant dark pools</h3>
+        <p>Optional KYC-gated pools for institutions. Settle size without moving the screen.</p>
+        <ul class="feat__list">
+          <li>Institution-only whitelists</li>
+          <li>On-chain KYC attestations</li>
+          <li>Block-size order matching</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div class="section-head">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>Four steps from <span class="hl">strategy</span> to <span class="hl">settlement</span>.</h2>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-step__num">01</div>
+        <h4>Manager deposits strategy</h4>
+        <p>The fund manager uploads the signed strategy. It's split into secret shares distributed across Arcium's MPC nodes.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step__num">02</div>
+        <h4>LPs deposit capital</h4>
+        <p>Depositors allocate USDC or SOL. The vault issues a receipt token. Your allocation is public, positions are not.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step__num">03</div>
+        <h4>MPC executes privately</h4>
+        <p>Orders route to Solana DEXs from the computation network — no wallet on the books signals what's coming next.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step__num">04</div>
+        <h4>Verified returns</h4>
+        <p>At settlement the network publishes an attested NAV delta. LPs redeem; managers collect performance fees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top vaults -->
+  <section class="vaults" id="vaults">
+    <div class="section-head section-head--split">
+      <div>
+        <div class="kicker">TOP VAULTS</div>
+        <h2>Live <span class="hl">performance</span>, sealed positions.</h2>
+      </div>
+      <a href="#" class="link-arrow">View all vaults <span>→</span></a>
+    </div>
+
+    <div class="vault-table-wrap">
+      <table class="vault-table">
+        <thead>
+          <tr>
+            <th>Vault</th>
+            <th>Manager</th>
+            <th class="num">TVL</th>
+            <th class="num">30D PnL</th>
+            <th class="num">Sharpe</th>
+            <th>Positions</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="vault-cell">
+                <span class="vault-hex" style="--c:#f97316"></span>
+                <div>
+                  <div class="vault-name">Pepper Alpha</div>
+                  <div class="vault-sub">Market-neutral</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="mono">0x7f…c21a</span></td>
+            <td class="num">$42.8M</td>
+            <td class="num pos">+18.74%</td>
+            <td class="num">2.41</td>
+            <td><span class="pos-enc">●●●●●●●●</span></td>
+            <td><button class="btn-mini">Deposit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="vault-cell">
+                <span class="vault-hex" style="--c:#fbbf24"></span>
+                <div>
+                  <div class="vault-name">Saffron Basis</div>
+                  <div class="vault-sub">Delta-neutral basis</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="mono">0xa2…91ff</span></td>
+            <td class="num">$31.2M</td>
+            <td class="num pos">+12.18%</td>
+            <td class="num">3.02</td>
+            <td><span class="pos-enc">●●●●●●</span></td>
+            <td><button class="btn-mini">Deposit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="vault-cell">
+                <span class="vault-hex" style="--c:#fb923c"></span>
+                <div>
+                  <div class="vault-name">Molten Perp</div>
+                  <div class="vault-sub">Directional perp</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="mono">0x3b…4d09</span></td>
+            <td class="num">$19.4M</td>
+            <td class="num pos">+27.10%</td>
+            <td class="num">1.84</td>
+            <td><span class="pos-enc">●●●●●●●●●</span></td>
+            <td><button class="btn-mini">Deposit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="vault-cell">
+                <span class="vault-hex" style="--c:#ef4444"></span>
+                <div>
+                  <div class="vault-name">Cayenne LST</div>
+                  <div class="vault-sub">LST yield overlay</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="mono">0xcc…ae73</span></td>
+            <td class="num">$14.9M</td>
+            <td class="num pos">+9.42%</td>
+            <td class="num">4.12</td>
+            <td><span class="pos-enc">●●●●●</span></td>
+            <td><button class="btn-mini">Deposit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="vault-cell">
+                <span class="vault-hex" style="--c:#a16207"></span>
+                <div>
+                  <div class="vault-name">Cumin Systematic</div>
+                  <div class="vault-sub">ML systematic</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="mono">0x90…7b22</span></td>
+            <td class="num">$8.6M</td>
+            <td class="num neg">−2.11%</td>
+            <td class="num">0.76</td>
+            <td><span class="pos-enc">●●●●●●●</span></td>
+            <td><button class="btn-mini">Deposit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Dark pool section -->
+  <section class="darkpool" id="darkpool">
+    <div class="darkpool__inner">
+      <div class="darkpool__copy">
+        <div class="kicker">INSTITUTIONAL</div>
+        <h2>KYC-gated <span class="hl">dark pools</span> for block-size flow.</h2>
+        <p>
+          Move size without moving the chart. On-chain KYC attestations gate access to compliant
+          liquidity, settled via MPC so counterparty identity and quote size remain sealed until fill.
+        </p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Whitelisted counterparties, audit trail preserved
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Sealed-bid block matching with price improvement
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            MiFID II / jurisdiction-aware settlement rules
+          </li>
+        </ul>
+        <div class="hero__cta" style="margin-top:28px">
+          <button class="btn btn--primary">Request institutional access</button>
+        </div>
+      </div>
+
+      <div class="darkpool__vis" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="orb orb--b"></div>
+        <div class="orb orb--c"></div>
+        <div class="pool-card">
+          <div class="pool-row">
+            <span class="dot-g"></span><span>BID · KYC-verified</span><span class="mono">●●●●●●</span>
+          </div>
+          <div class="pool-row">
+            <span class="dot-g"></span><span>ASK · KYC-verified</span><span class="mono">●●●●</span>
+          </div>
+          <div class="pool-row match">
+            <span class="dot-o"></span><span>MATCHED · settling</span><span class="mono pos">+0.12 bp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta" id="docs">
+    <div class="final-cta__inner">
+      <div class="final-cta__hex" aria-hidden="true">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="100,10 180,55 180,145 100,190 20,145 20,55" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <polygon points="100,40 155,70 155,130 100,160 45,130 45,70" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+          <polygon points="100,70 130,85 130,115 100,130 70,115 70,85" fill="currentColor" opacity="0.2"/>
+        </svg>
+      </div>
+      <h2>Start cooking. Keep the recipe.</h2>
+      <p>Deploy your first encrypted vault in under 10 minutes. Or deposit into a verified strategy today.</p>
+      <div class="hero__cta">
+        <a href="app.html" class="btn btn--primary btn--lg">Launch app</a>
+        <a href="https://github.com/cookerrfun" target="_blank" rel="noopener" class="btn btn--ghost btn--lg">Read the protocol</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <div class="brand">
+          <img src="assets/logo.png" alt="" class="brand__logo" />
+          <span class="brand__name">COOKER</span>
+        </div>
+        <p>Private DeFi built on Arcium's MPC. Confidential vaults for onchain funds.</p>
+        <div class="foot__socials">
+          <a href="https://x.com/cookerrfun" target="_blank" rel="noopener" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://github.com/cookerrfun" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 7.05c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0022 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
+          <a href="https://gmgn.ai" target="_blank" rel="noopener" aria-label="Buy $COOK">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9 10h5a2 2 0 010 4H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="foot__col">
+        <h5>Protocol</h5>
+        <a href="#vaults">Vaults</a>
+        <a href="#darkpool">Dark pool</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/cookerrfun" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="foot__col">
+        <h5>Build</h5>
+        <a href="https://github.com/cookerrfun" target="_blank" rel="noopener">Docs</a>
+        <a href="#">SDK</a>
+        <a href="#">Arcium MPC</a>
+        <a href="#">Audits</a>
+      </div>
+
+      <div class="foot__col">
+        <h5>Community</h5>
+        <a href="https://x.com/cookerrfun" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://gmgn.ai" target="_blank" rel="noopener">Buy $COOK</a>
+        <a href="#">Blog</a>
+        <a href="#">Brand kit</a>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Cooker Labs. Private by default.</span>
+      <span>Built with <span style="color:var(--orange)">▲</span> on Solana · Secured by Arcium MPC</span>
+    </div>
+  </footer>
+
+  <!-- Wallet toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
